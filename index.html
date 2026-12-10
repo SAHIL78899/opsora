@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPSORA — One-Time ₹999 Multi-Marketplace Automation Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #030304;
+      --bg-elevated: #09090c;
+      --bg-card: #0e0e12;
+      --bg-card-hover: #141419;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.36);
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-glow: rgba(212, 175, 55, 0.14);
+      --text-main: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-pure);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 175, 55, 0.12), transparent),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.04), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 52%, #b58922 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 3, 4, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-main); cursor: pointer; }
+    .brand-wordmark { font-size: 22px; font-weight: 800; letter-spacing: 4px; }
+    .nav-menu { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .nav-menu a { color: var(--text-secondary); text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.2s; }
+    .nav-menu a:hover { color: var(--gold-light); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover { border-color: var(--gold-primary); background: var(--bg-card-hover); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b58922 100%);
+      color: #050507;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.22);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-lg { padding: 15px 30px; font-size: 15px; border-radius: 12px; }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; border-radius: 8px; }
+    .btn-approve { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-hold { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    .container { max-width: 1340px; margin: 0 auto; padding: 0 42px; }
+    .section-block { padding: 92px 0; border-bottom: 1px solid var(--border-subtle); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .section-header { max-width: 780px; margin-bottom: 52px; }
+    .section-header h2 { font-size: 38px; line-height: 1.2; margin: 0 0 14px; }
+    .section-header p { font-size: 17px; color: var(--text-secondary); margin: 0; }
+
+    .hero-section {
+      padding: 84px 0 92px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-title { font-size: 48px; line-height: 1.14; margin: 0 0 22px; font-weight: 800; }
+    .hero-desc { font-size: 17px; color: var(--text-secondary); margin: 0 0 34px; max-width: 630px; line-height: 1.75; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .trust-item strong { display: block; font-size: 24px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px; }
+    .trust-item span { font-size: 13px; color: var(--text-muted); }
+
+    .static-showcase {
+      background: linear-gradient(165deg, #121218 0%, #070709 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+    .mini-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .mini-box small { display: block; color: var(--text-muted); font-size: 11.5px; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .mini-box b { font-size: 21px; color: var(--text-main); }
+
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 32px; }
+    .f-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-primary);
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--gold-glow);
+    }
+    .feature-card h3 { font-size: 19.5px; margin: 0 0 12px; }
+    .feature-card p { font-size: 14.5px; color: var(--text-secondary); margin: 0; line-height: 1.72; }
+
+    .workflow-preview-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 36px;
+      user-select: none;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
+    th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-block; }
+    .badge-gold { background: var(--gold-glow); color: var(--gold-light); border: 1px solid var(--border-gold); }
+    .badge-ok { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+    .badge-err { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+
+    .single-plan-box {
+      max-width: 720px;
+      background: linear-gradient(170deg, #161511 0%, #0b0b0e 100%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 24px 60px rgba(212, 175, 55, 0.14);
+    }
+    .plan-price { font-size: 44px; font-weight: 800; margin: 12px 0 8px; color: var(--text-main); }
+    .plan-price span { font-size: 15px; font-weight: 500; color: var(--text-muted); }
+    .plan-list { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .plan-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .plan-list li::before { content: "✦"; color: var(--gold-primary); font-size: 11px; margin-top: 3px; }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 46px;
+    }
+    .auth-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 34px; }
+    .auth-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--bg-pure);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 7px; }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-pure);
+      color: var(--text-main);
+      font-size: 14.5px;
+    }
+    .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--gold-primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 20px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    #seller-dashboard { display: none; min-height: calc(100vh - 78px); }
+    .dash-shell { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 78px); }
+    .dash-sidebar {
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border-subtle);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      padding: 14px 16px 6px;
+      font-weight: 700;
+    }
+    .dash-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dash-nav-btn:hover { background: rgba(255, 255, 255, 0.03); color: var(--text-main); }
+    .dash-nav-btn.active { background: var(--gold-glow); border-color: var(--border-gold); color: var(--gold-light); }
+
+    .dash-content { padding: 38px 46px; max-width: 1320px; }
+    .dash-panel { display: none; }
+    .dash-panel.active { display: block; }
+    .dash-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; gap: 20px; flex-wrap: wrap; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+    .kpi-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px; }
+    .kpi-box small { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .kpi-box h2 { font-size: 28px; margin: 10px 0 6px; }
+    .kpi-box span { font-size: 13px; color: var(--gold-light); }
+
+    .dash-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px; margin-bottom: 22px; }
+
+    .footer { padding: 44px 40px; text-align: center; color: var(--text-muted); font-size: 13.5px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #121217;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-main);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      display: none;
+      z-index: 300;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-section, .auth-grid { grid-template-columns: 1fr; }
+      .features-grid, .plan-list { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .dash-shell { grid-template-columns: 1fr; }
+      .dash-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .navbar { padding: 16px 24px; }
+      .container { padding: 0 24px; }
+      .dash-content { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="#top">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OPSORA Logo">
+        <defs>
+          <linearGradient id="opsoraGold" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F7E9B7"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#9E7618"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="39" height="39" rx="11" fill="#0C0C10" stroke="url(#opsoraGold)" stroke-width="1.6"/>
+        <circle cx="21" cy="21" r="9.5" stroke="url(#opsoraGold)" stroke-width="2"/>
+        <circle cx="21" cy="21" r="3.2" fill="url(#opsoraGold)"/>
+        <path d="M21 6.5V11.5M21 30.5V35.5M6.5 21H11.5M30.5 21H35.5" stroke="url(#opsoraGold)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-wordmark gold-text">OPSORA</span>
+    </a>
+
+    <nav class="nav-menu" id="landingNav">
+      <a href="#features">Features</a>
+      <a href="#one-time-plan">₹999 One-Time</a>
+      <a href="#portal-access">Register / Login</a>
+    </nav>
+
+    <div class="nav-cta" id="landingActions">
+      <button class="btn" onclick="goToPortal('login')">Login</button>
+      <button class="btn btn-gold" onclick="goToPortal('register')">Register</button>
+    </div>
+
+    <div class="nav-cta" id="dashActions" style="display:none;">
+      <span class="badge badge-gold" id="sessionBadge">Active</span>
+      <button class="btn btn-sm" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <div id="landing-page">
+    <div class="container">
+
+      <section class="hero-section">
+        <div>
+          <div class="eyebrow">One-Time ₹999 • All Automation Features Included</div>
+          <h1 class="hero-title">
+            Unified <span class="gold-text">Label Automation</span>, Central Product Stock & Bulk Pricing.
+          </h1>
+          <p class="hero-desc">
+            Pay once at ₹999 and get the complete OPSORA automation suite—3x5 & 4x6 thermal labels, address/PIN error approval, instant zero-stock cross-channel lock, bulk price updates, API hub, and complete usage manual. No recurring plan upgrades required.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-gold btn-lg" onclick="goToPortal('register')">Get ₹999 One-Time Access</button>
+            <button class="btn btn-lg" onclick="goToPortal('login')">Login</button>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item"><strong>₹999</strong><span>One-Time Lifetime License</span></div>
+            <div class="trust-item"><strong>100%</strong><span>All Features Unlocked Together</span></div>
+            <div class="trust-item"><strong>Isolated</strong><span>Private Data Per Seller</span></div>
+          </div>
+        </div>
+
+        <div class="static-showcase">
+          <div class="showcase-top">
+            <span class="badge badge-gold">ALL-IN-ONE SUITE</span>
+            <span style="font-size: 12px; color: var(--text-muted);">ONE-TIME ₹999</span>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-box"><small>LABEL ENGINE</small><b>3x5 & 4x6</b></div>
+            <div class="mini-box"><small>STOCK SHIELD</small><b class="gold-text">Auto-Zero Lock</b></div>
+            <div class="mini-box"><small>ERROR CHECK</small><b>PIN & Address</b></div>
+            <div class="mini-box"><small>PRICE CONTROL</small><b>Bulk SKU Sheet</b></div>
+          </div>
+          <div style="background: rgba(212,175,55,0.06); border: 1px solid var(--border-gold); border-radius: 12px; padding: 18px;">
+            <div style="font-size: 11.5px; color: var(--gold-light); font-weight: 700; letter-spacing: 0.8px; margin-bottom: 6px;">ZERO-STOCK PROTECTION RULE</div>
+            <div style="font-size: 13.5px; color: var(--text-secondary);">
+              When a product SKU hits 0 stock on one marketplace, OPSORA automatically sets stock to 0 across all other connected channels.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section-block">
+        <div class="section-header">
+          <div class="eyebrow">Complete Feature Set</div>
+          <h2>Every Feature Included in Your ₹999 One-Time Package</h2>
+          <p>Nothing locked behind extra monthly tiers—every seller gets the full toolset plus a step-by-step usage manual.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card"><span class="f-num">01 • LABELS</span><h3>3x5 & 4x6 Thermal Label Automation</h3><p>Schedule daily Pending + RTD order collection and format shipping labels in 3x5 or 4x6 thermal size.</p></div>
+          <div class="feature-card"><span class="f-num">02 • ERROR GUARD</span><h3>Pre-Print Address & PIN Check</h3><p>Catches missing PIN codes or incomplete customer addresses before printing with Approve / Hold controls.</p></div>
+          <div class="feature-card"><span class="f-num">03 • CENTRAL STOCK</span><h3>Cross-Channel Zero-Stock Lock</h3><p>Maps Internal Product SKUs and zeroes remaining channels automatically as soon as any channel reaches 0 stock.</p></div>
+          <div class="feature-card"><span class="f-num">04 • PRICING</span><h3>Bulk Master Product Price Sync</h3><p>Update product prices once by Internal SKU and push bulk price updates across connected marketplaces.</p></div>
+          <div class="feature-card"><span class="f-num">05 • API HUB</span><h3>Marketplace API & Endpoint Setup</h3><p>Configure your OPSORA URL, callback endpoint, and API tokens for Flipkart, Amazon, Meesho, and Shopsy.</p></div>
+          <div class="feature-card"><span class="f-num">06 • MANUAL & ISOLATION</span><h3>Seller Manual + Private Data Vault</h3><p>Includes an in-dashboard step-by-step manual and keeps every seller's data completely separated.</p></div>
+        </div>
+      </section>
+
+      <section id="one-time-plan" class="section-block">
+        <div class="section-header">
+          <div class="eyebrow">Single Pricing Model</div>
+          <h2>One Price. One Payment. Complete Software Access.</h2>
+          <p>No ₹199, ₹399, or ₹599 tiers—just a single ₹999 one-time payment that unlocks every feature.</p>
+        </div>
+
+        <div class="single-plan-box">
+          <span class="badge badge-gold">ONE-TIME LIFETIME ACCESS</span>
+          <h3 style="font-size: 24px; margin: 14px 0 4px;">OPSORA All-In-One Seller License</h3>
+          <div class="plan-price">₹999 <span>/ one-time payment</span></div>
+          <p style="color: var(--text-secondary); margin: 0;">Pay once, get full access to all automation modules and the complete user manual—no extra plan activation later.</p>
+
+          <ul class="plan-list">
+            <li>3x5 & 4x6 thermal label scheduling & queue</li>
+            <li>Missing PIN / incomplete address Approve & Hold</li>
+            <li>Central Product SKU zero-stock cross-lock</li>
+            <li>Bulk product price & stock CSV sync</li>
+            <li>Multi-marketplace API endpoint setup</li>
+            <li>Complete step-by-step user manual included</li>
+          </ul>
+
+          <button class="btn btn-gold btn-lg" onclick="goToPortal('register')">Continue with ₹999 One-Time</button>
+        </div>
+      </section>
+
+      <section id="portal-access" class="section-block" style="border-bottom: none;">
+        <div class="auth-grid">
+          <div>
+            <div class="eyebrow">Secure Seller Gate</div>
+            <h2 style="font-size: 34px; margin: 0 0 16px;">Register or Login to OPSORA</h2>
+            <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 18px;">
+              New sellers register and complete the ₹999 one-time payment verification to unlock their private workspace and user manual.
+            </p>
+            <p style="color: var(--text-muted); font-size: 14px; margin: 0;">
+              Every seller's inventory, prices, labels, and API settings are stored separately under their own account.
+            </p>
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-toggle">
+              <button class="btn btn-gold" id="btnRegMode" onclick="setAuthMode('register')">Register</button>
+              <button class="btn" id="btnLogMode" onclick="setAuthMode('login')">Login</button>
+            </div>
+
+            <h3 id="authTitle" style="margin:0 0 18px;">Register Seller Account</h3>
+
+            <div id="regExtraFields">
+              <div class="form-field">
+                <label>Store / Business Name</label>
+                <input type="text" id="regStoreName" placeholder="Enter your store name" />
+              </div>
+              <div class="form-field">
+                <label>Email or Mobile</label>
+                <input type="text" id="regContact" placeholder="Enter email or mobile" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Username</label>
+              <input type="text" id="authUsername" placeholder="Enter username" />
+            </div>
+
+            <div class="form-field">
+              <label>Password</label>
+              <input type="password" id="authPassword" placeholder="Enter password" />
+            </div>
+
+            <button class="btn btn-gold" style="width:100%; padding:14px;" id="authSubmitBtn" onclick="submitAuth()">
+              Continue
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      OPSORA — One-Time ₹999 Multi-Marketplace Automation Suite
+    </footer>
+  </div>
+
+  <!-- Payment Verification Modal (For Paid Sellers Before Unlocking Workspace) -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box">
+      <span class="badge badge-gold">ONE-TIME PAYMENT — ₹999</span>
+      <h3 style="font-size: 22px; margin: 12px 0 8px;">Complete ₹999 One-Time Payment</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-top: 0;">
+        After payment confirmation, all OPSORA automation features and the user manual will remain unlocked without any recurring plan activation.
+      </p>
+
+      <div style="background: var(--bg-pure); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; margin-bottom: 18px; font-size: 13.5px;">
+        <div><b>Payee Name:</b> <span id="payNameText">Loading...</span></div>
+        <div style="margin-top:6px;"><b>UPI ID:</b> <span id="payUpiText" class="gold-text">Loading...</span></div>
+        <div style="margin-top:6px;"><b>Bank / Account Info:</b> <span id="payBankText" style="color:var(--text-secondary);">Loading...</span></div>
+      </div>
+
+      <div class="form-field">
+        <label>Payment UTR / Transaction Reference ID</label>
+        <input type="text" id="paymentRefInput" placeholder="Enter UTR / Transaction ID after paying ₹999" />
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="btn" onclick="closePaymentModal()">Cancel</button>
+        <button class="btn btn-gold" onclick="confirmOneTimePayment()">Verify & Unlock Software</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seller Workspace -->
+  <div id="seller-dashboard">
+    <div class="dash-shell">
+      <aside class="dash-sidebar">
+        <div class="sidebar-heading">Automation Suite</div>
+        <button class="dash-nav-btn active" data-tab="ov" onclick="switchDashTab('ov')">Overview</button>
+        <button class="dash-nav-btn" data-tab="lbl" onclick="switchDashTab('lbl')">3x5 / 4x6 Labels</button>
+        <button class="dash-nav-btn" data-tab="inv" onclick="switchDashTab('inv')">Central Product Stock</button>
+        <button class="dash-nav-btn" data-tab="prc" onclick="switchDashTab('prc')">Bulk Price Sync</button>
+
+        <div class="sidebar-heading">Setup & Guide</div>
+        <button class="dash-nav-btn" data-tab="api" onclick="switchDashTab('api')">API Integration</button>
+        <button class="dash-nav-btn" data-tab="man" onclick="switchDashTab('man')">User Manual</button>
+      </aside>
+
+      <main class="dash-content">
+        <section id="dtab-ov" class="dash-panel active">
+          <div class="dash-header">
+            <div>
+              <h1>OPSORA Workspace</h1>
+              <p>Store: <strong id="dashStoreName" class="gold-text">Seller</strong> • License: <strong id="dashLicenseLabel">₹999 One-Time</strong></p>
+            </div>
+            <button class="btn btn-gold" onclick="syncAllToServer()">Save & Sync Workspace</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box"><small>Tracked SKUs</small><h2 id="kpiSkuCount">0</h2><span>Private seller stock</span></div>
+            <div class="kpi-box"><small>Zero-Stock Locks</small><h2 id="kpiZeroCount">0</h2><span>Auto-locked channels</span></div>
+            <div class="kpi-box"><small>Label Queue</small><h2 id="kpiLabelCount">0</h2><span>3x5 / 4x6 items</span></div>
+            <div class="kpi-box"><small>API Endpoints</small><h2 id="kpiApiCount">0</h2><span>Connected stores</span></div>
+          </div>
+
+          <div class="dash-card">
+            <h3 style="margin-top:0;">Included Automation Modules</h3>
+            <table>
+              <thead><tr><th>Module</th><th>Function</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>3x5 / 4x6 Label Studio</b></td><td>Scheduled order pull, thermal label formatting, and PIN/address Approve/Hold</td><td><span class="badge badge-ok">Included</span></td></tr>
+                <tr><td><b>Central Product Stock</b></td><td>Internal SKU tracking and instant zero-stock lock across channels</td><td><span class="badge badge-ok">Included</span></td></tr>
+                <tr><td><b>Bulk Price Sync</b></td><td>CSV & table bulk product price updates by Internal SKU</td><td><span class="badge badge-ok">Included</span></td></tr>
+                <tr><td><b>API Integration Hub</b></td><td>Marketplace endpoint & token configuration</td><td><span class="badge badge-ok">Included</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dtab-lbl" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>3x5 / 4x6 Label Studio</h1><p>Configure thermal size, schedule time, and add or review flagged labels.</p></div>
+            <button class="btn btn-gold" onclick="addSampleFlaggedOrder()">Add Flagged Order</button>
+          </div>
+          <div class="dash-card">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-bottom:22px;">
+              <div class="form-field" style="margin:0;">
+                <label>Daily Auto-Fetch Time</label>
+                <input type="time" value="10:30" />
+              </div>
+              <div class="form-field" style="margin:0;">
+                <label>Thermal Label Dimensions</label>
+                <select>
+                  <option>3 x 5 Inch (Thermal Standard)</option>
+                  <option>4 x 6 Inch (Large Shipping Label)</option>
+                </select>
+              </div>
+            </div>
+            <table id="labelTable">
+              <thead><tr><th>Order ID</th><th>Channel</th><th>Issue</th><th>Decision</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dtab-inv" class="dash-panel">
+          <div class="dash-header">
+            <div>
+              <h1>Central Product SKU Inventory</h1>
+              <p>Upload CSV (<code>sku,stock</code>). When stock hits 0, all channels automatically lock to 0.</p>
+            </div>
+            <label class="btn btn-gold" style="cursor:pointer; margin:0;">
+              Upload Stock CSV
+              <input type="file" accept=".csv" style="display:none;" onchange="handleStockCsv(event)" />
+            </label>
+          </div>
+          <div class="dash-card">
+            <table id="stockTable">
+              <thead>
+                <tr><th>Internal Product SKU</th><th>Central</th><th>Channel 1</th><th>Channel 2</th><th>Channel 3</th><th>Action</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dtab-prc" class="dash-panel">
+          <div class="dash-header">
+            <div>
+              <h1>Bulk Product Price Engine</h1>
+              <p>Upload CSV (<code>sku,price</code>) or update prices below and push to mapped channels.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <label class="btn" style="cursor:pointer; margin:0;">
+                Upload Price CSV
+                <input type="file" accept=".csv" style="display:none;" onchange="handlePriceCsv(event)" />
+              </label>
+              <button class="btn btn-gold" onclick="pushPrices()">Push Prices</button>
+            </div>
+          </div>
+          <div class="dash-card">
+            <table id="priceTable">
+              <thead><tr><th>Internal Product SKU</th><th>Current Price</th><th>New Price (₹)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dtab-api" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>API Integration Hub</h1><p>Save your OPSORA callback URL and marketplace API details.</p></div>
+          </div>
+          <div class="dash-card" style="max-width:640px;">
+            <div class="form-field">
+              <label>Marketplace</label>
+              <select id="mpSelect">
+                <option>Flipkart Seller API</option>
+                <option>Amazon SP-API</option>
+                <option>Meesho API</option>
+                <option>Shopsy API</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>OPSORA Callback / Platform URL</label>
+              <input type="text" id="apiCallbackUrl" value="https://opsora.vercel.app" />
+            </div>
+            <div class="form-field">
+              <label>API Key / Client ID / Token</label>
+              <input type="text" id="apiKeyInput" placeholder="Enter API key or token" />
+            </div>
+            <button class="btn btn-gold" onclick="saveApiConnection()">Save Endpoint</button>
+          </div>
+
+          <div class="dash-card">
+            <h3 style="margin-top:0;">Saved Endpoints</h3>
+            <table id="apiListTable">
+              <thead><tr><th>Marketplace</th><th>Endpoint</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="dtab-man" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>OPSORA User Manual</h1><p>Simple step-by-step guide to use every feature after ₹999 one-time activation.</p></div>
+          </div>
+          <div class="dash-card">
+            <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:14px; color:var(--text-secondary); font-size:14.5px;">
+              <li><b style="color:#fff;">API Integration:</b> Open <b>API Integration</b>, enter your OPSORA URL and marketplace credentials, and save your endpoint.</li>
+              <li><b style="color:#fff;">Central Product Stock:</b> Upload a CSV with columns <code>sku,stock</code>. If a SKU's stock is <code>0</code> or drops to <code>0</code>, all channels automatically show <code>0 Locked</code>.</li>
+              <li><b style="color:#fff;">Bulk Price Sync:</b> Upload a CSV with columns <code>sku,price</code>, adjust prices if needed, and click <b>Push Prices</b>.</li>
+              <li><b style="color:#fff;">3x5 / 4x6 Labels:</b> Set your daily fetch time and thermal dimensions (3x5 or 4x6), and use <b>Approve</b> or <b>Hold</b> on flagged address/PIN orders.</li>
+              <li><b style="color:#fff;">Private Account Data:</b> Always log in with your own username and password—your workspace data stays separated from other sellers.</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TOKEN_KEY = "opsora_auth_token_v1";
+    let authMode = "register";
+    let authToken = localStorage.getItem(TOKEN_KEY) || "";
+    let currentUser = null;
+    let workspaceData = { labels: [], stock: [], prices: [], apis: [] };
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("btnRegMode").className = isReg ? "btn btn-gold" : "btn";
+      document.getElementById("btnLogMode").className = !isReg ? "btn btn-gold" : "btn";
+      document.getElementById("regExtraFields").style.display = isReg ? "block" : "none";
+      document.getElementById("authTitle").textContent = isReg ? "Register Seller Account" : "Login to Seller Account";
+    }
+
+    function goToPortal(mode) {
+      setAuthMode(mode);
+      document.getElementById("portal-access").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function loadPaymentConfig() {
+      try {
+        const res = await fetch("/api/payment-config");
+        const cfg = await res.json();
+        if (cfg.ok) {
+          document.getElementById("payNameText").textContent = cfg.payeeName;
+          document.getElementById("payUpiText").textContent = cfg.payeeUpi;
+          document.getElementById("payBankText").textContent = cfg.payeeBankInfo;
+        }
+      } catch (_) {}
+    }
+
+    async function submitAuth() {
+      const username = document.getElementById("authUsername").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const storeName = document.getElementById("regStoreName").value.trim();
+      const contact = document.getElementById("regContact").value.trim();
+
+      const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+      const payload = authMode === "register"
+        ? { username, password, storeName, contact }
+        : { username, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          return notify(data.error || "Authentication failed.");
+        }
+
+        authToken = data.token;
+        localStorage.setItem(TOKEN_KEY, authToken);
+        currentUser = data.user;
+
+        if (!currentUser.paid && currentUser.role !== "owner") {
+          await loadPaymentConfig();
+          document.getElementById("paymentModal").style.display = "flex";
+          notify("Complete ₹999 one-time payment verification to unlock.");
+          return;
+        }
+
+        await fetchAndRenderWorkspace();
+      } catch (_) {
+        notify("Server connection error.");
+      }
+    }
+
+    function closePaymentModal() {
+      document.getElementById("paymentModal").style.display = "none";
+    }
+
+    async function confirmOneTimePayment() {
+      const paymentRef = document.getElementById("paymentRefInput").value.trim();
+      try {
+        const res = await fetch("/api/payment/confirm", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ paymentRef })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          return notify(data.error || "Payment verification failed.");
+        }
+        currentUser = data.user;
+        closePaymentModal();
+        await fetchAndRenderWorkspace();
+        notify("₹999 one-time access unlocked!");
+      } catch (_) {
+        notify("Error confirming payment.");
+      }
+    }
+
+    async function fetchAndRenderWorkspace() {
+      if (!authToken) return;
+      try {
+        const res = await fetch("/api/workspace", {
+          headers: { "Authorization": `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          logoutUser(true);
+          return;
+        }
+
+        currentUser = data.user;
+        if (!currentUser.paid && currentUser.role !== "owner") {
+          await loadPaymentConfig();
+          document.getElementById("paymentModal").style.display = "flex";
+          return;
+        }
+
+        workspaceData = data.data || { labels: [], stock: [], prices: [], apis: [] };
+        renderDashboardAll();
+
+        document.getElementById("landing-page").style.display = "none";
+        document.getElementById("landingNav").style.display = "none";
+        document.getElementById("landingActions").style.display = "none";
+        document.getElementById("seller-dashboard").style.display = "block";
+        document.getElementById("dashActions").style.display = "flex";
+      } catch (_) {}
+    }
+
+    function logoutUser(silent = false) {
+      authToken = "";
+      currentUser = null;
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById("seller-dashboard").style.display = "none";
+      document.getElementById("dashActions").style.display = "none";
+      document.getElementById("landing-page").style.display = "block";
+      document.getElementById("landingNav").style.display = "flex";
+      document.getElementById("landingActions").style.display = "flex";
+      if (!silent) notify("Logged out.");
+    }
+
+    function renderDashboardAll() {
+      if (!currentUser) return;
+      document.getElementById("dashStoreName").textContent = currentUser.storeName;
+      document.getElementById("dashLicenseLabel").textContent = currentUser.plan;
+      document.getElementById("sessionBadge").textContent = `${currentUser.username} • ${currentUser.plan}`;
+
+      const stockList = workspaceData.stock || [];
+      const zeroCount = stockList.filter(item => Number(item.stock) <= 0).length;
+      document.getElementById("kpiSkuCount").textContent = String(stockList.length);
+      document.getElementById("kpiZeroCount").textContent = String(zeroCount);
+      document.getElementById("kpiLabelCount").textContent = String((workspaceData.labels || []).length);
+      document.getElementById("kpiApiCount").textContent = String((workspaceData.apis || []).length);
+
+      // Stock table
+      const stockBody = document.getElementById("stockTable").querySelector("tbody");
+      stockBody.innerHTML = "";
+      stockList.forEach((item, index) => {
+        const qty = Number(item.stock) || 0;
+        const tr = stockBody.insertRow(-1);
+        if (qty <= 0) {
+          tr.innerHTML = `<td><b>${escapeHtml(item.sku)}</b></td><td><b style="color:#fca5a5;">0</b></td><td><span class="badge badge-err">0 Locked</span></td><td><span class="badge badge-err">0 Locked</span></td><td><span class="badge badge-err">0 Locked</span></td><td><span class="badge badge-gold">Zero-Locked</span></td>`;
+        } else {
+          tr.innerHTML = `<td><b>${escapeHtml(item.sku)}</b></td><td><b>${qty}</b></td><td>${qty}</td><td>${qty}</td><td>${qty}</td><td><button class="btn btn-sm btn-hold" onclick="lockSkuZero(${index})">Set 0 & Lock</button></td>`;
+        }
+      });
+
+      // Price table
+      const priceBody = document.getElementById("priceTable").querySelector("tbody");
+      priceBody.innerHTML = "";
+      (workspaceData.prices || []).forEach((item, index) => {
+        const price = Number(item.price) || 0;
+        const tr = priceBody.insertRow(-1);
+        tr.innerHTML = `<td><b>${escapeHtml(item.sku)}</b></td><td>₹${price}</td><td><input type="number" value="${price}" style="max-width:140px;" onchange="updatePriceRow(${index}, this.value)" /></td>`;
+      });
+
+      // Label table
+      const labelBody = document.getElementById("labelTable").querySelector("tbody");
+      labelBody.innerHTML = "";
+      (workspaceData.labels || []).forEach((item, index) => {
+        const tr = labelBody.insertRow(-1);
+        const badgeHtml = item.decision === "Approved"
+          ? `<span class="badge badge-ok">Approved</span>`
+          : item.decision === "Hold"
+            ? `<span class="badge badge-gold">Hold</span>`
+            : `<button class="btn btn-sm btn-approve" onclick="decideLabel(${index},'Approved')">Approve</button> <button class="btn btn-sm btn-hold" onclick="decideLabel(${index},'Hold')">Hold</button>`;
+        tr.innerHTML = `<td><b>${escapeHtml(item.orderId)}</b></td><td>${escapeHtml(item.channel)}</td><td><span class="badge badge-err">${escapeHtml(item.issue)}</span></td><td>${badgeHtml}</td>`;
+      });
+
+      // API table
+      const apiBody = document.getElementById("apiListTable").querySelector("tbody");
+      apiBody.innerHTML = "";
+      (workspaceData.apis || []).forEach(item => {
+        const tr = apiBody.insertRow(-1);
+        tr.innerHTML = `<td>${escapeHtml(item.mp)}</td><td>${escapeHtml(item.endpoint)}</td><td><span class="badge badge-ok">Saved</span></td>`;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchDashTab(tab) {
+      document.querySelectorAll(".dash-nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".dash-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`.dash-nav-btn[data-tab="${tab}"]`).classList.add("active");
+      document.getElementById("dtab-" + tab).classList.add("active");
+    }
+
+    async function lockSkuZero(index) {
+      if (!workspaceData.stock[index]) return;
+      workspaceData.stock[index].stock = 0;
+      renderDashboardAll();
+      await saveSection("/api/workspace/stock", { rows: workspaceData.stock });
+      notify(`SKU ${workspaceData.stock[index].sku} locked to 0 across channels.`);
+    }
+
+    function updatePriceRow(index, val) {
+      if (!workspaceData.prices[index]) return;
+      workspaceData.prices[index].price = Number(val) || 0;
+    }
+
+    async function pushPrices() {
+      await saveSection("/api/workspace/prices", { rows: workspaceData.prices });
+      renderDashboardAll();
+      notify("Bulk prices saved to your private workspace.");
+    }
+
+    async function addSampleFlaggedOrder() {
+      const nextNum = (workspaceData.labels.length || 0) + 1;
+      workspaceData.labels.push({
+        orderId: `#ORD-${1000 + nextNum}`,
+        channel: "Marketplace",
+        issue: "Missing PIN / Address Check",
+        decision: "Pending"
+      });
+      renderDashboardAll();
+      await saveSection("/api/workspace/labels", { labels: workspaceData.labels });
+      notify("Flagged order added for review.");
+    }
+
+    async function decideLabel(index, decision) {
+      if (!workspaceData.labels[index]) return;
+      workspaceData.labels[index].decision = decision;
+      renderDashboardAll();
+      await saveSection("/api/workspace/labels", { labels: workspaceData.labels });
+      notify(`Label ${decision}.`);
+    }
+
+    async function saveApiConnection() {
+      const mp = document.getElementById("mpSelect").value;
+      const baseUrl = (document.getElementById("apiCallbackUrl").value || "https://opsora.vercel.app").replace(/\/+$/, "");
+      workspaceData.apis.push({ mp, endpoint: `${baseUrl}/api/webhook` });
+      renderDashboardAll();
+      await saveSection("/api/workspace/apis", { apis: workspaceData.apis });
+      notify(`${mp} endpoint saved.`);
+    }
+
+    async function saveSection(url, body) {
+      if (!authToken) return;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${authToken}`
+          },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!data.ok) notify(data.error || "Could not save changes.");
+      } catch (_) {}
+    }
+
+    async function syncAllToServer() {
+      await Promise.all([
+        saveSection("/api/workspace/stock", { rows: workspaceData.stock }),
+        saveSection("/api/workspace/prices", { rows: workspaceData.prices }),
+        saveSection("/api/workspace/labels", { labels: workspaceData.labels }),
+        saveSection("/api/workspace/apis", { apis: workspaceData.apis })
+      ]);
+      renderDashboardAll();
+      notify("All private workspace data synced.");
+    }
+
+    function handleStockCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const lines = e.target.result.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+        lines.forEach((line, idx) => {
+          const parts = line.split(",").map(s => s.trim());
+          if (idx === 0 && parts[0].toLowerCase() === "sku") return;
+          if (parts.length >= 2 && parts[0]) {
+            workspaceData.stock.push({ sku: parts[0], stock: Number(parts[1]) || 0 });
+            added++;
+          }
+        });
+        renderDashboardAll();
+        await saveSection("/api/workspace/stock", { rows: workspaceData.stock });
+        notify(`${added} SKUs imported.`);
+      };
+      reader.readAsText(file);
+    }
+
+    function handlePriceCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const lines = e.target.result.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+        lines.forEach((line, idx) => {
+          const parts = line.split(",").map(s => s.trim());
+          if (idx === 0 && parts[0].toLowerCase() === "sku") return;
+          if (parts.length >= 2 && parts[0]) {
+            workspaceData.prices.push({ sku: parts[0], price: Number(parts[1]) || 0 });
+            added++;
+          }
+        });
+        renderDashboardAll();
+        await saveSection("/api/workspace/prices", { rows: workspaceData.prices });
+        notify(`${added} prices imported.`);
+      };
+      reader.readAsText(file);
+    }
+
+    fetchAndRenderWorkspace();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "opsora",
+  "version": "1.0.0",
+  "description": "OPSORA Multi-Marketplace Operations & Automation Suite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
